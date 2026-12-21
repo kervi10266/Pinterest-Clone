@@ -1,0 +1,91 @@
+
+import { useState } from "react";
+import Sidebar from "./components/Sidebar";
+import Navbar from "./components/Navbar";
+import PinCard from "./components/PinCard";
+
+const images = [
+  { id: 1, title: "Minimal Interior", category: "Interior", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600" },
+  { id: 2, title: "Nature Inspiration", category: "Nature", image: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600" },
+  { id: 3, title: "Modern Workspace", category: "Design", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600" },
+  { id: 4, title: "Architecture", category: "Design", image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=600" },
+  { id: 5, title: "Beautiful Flowers", category: "Nature", image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" },
+  { id: 6, title: "Coffee Corner", category: "Interior", image: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600" },
+  { id: 7, title: "Creative Design", category: "Design", image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=600" },
+  { id: 8, title: "Travel Mood", category: "Travel", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" },
+];
+
+function App() {
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
+  const [saved, setSaved] = useState([]);
+
+  const filteredImages = images.filter((item) => {
+    return (
+      (category === "All" || item.category === category) &&
+      item.title.toLowerCase().includes(search.toLowerCase())
+    );
+  });
+
+  const toggleSave = (id) => {
+    if (saved.includes(id)) {
+      setSaved(saved.filter((item) => item !== id));
+    } else {
+      setSaved([...saved, id]);
+    }
+  };
+
+  return (
+    <div className="flex min-h-screen bg-gray-50">
+      <Sidebar />
+
+      <div className="flex-1 p-5 md:p-8">
+        <Navbar search={search} setSearch={setSearch} />
+
+        <div className="mt-8">
+          <h1 className="text-3xl font-bold text-gray-900">
+            Explore Ideas
+          </h1>
+          <p className="mt-2 text-gray-500">
+            Find inspiration for your next creation.
+          </p>
+        </div>
+
+        <div className="flex gap-3 overflow-x-auto py-6">
+          {["All", "Interior", "Nature", "Design", "Travel"].map((item) => (
+            <button
+              key={item}
+              onClick={() => setCategory(item)}
+              className={`rounded-full px-5 py-2 text-sm font-medium whitespace-nowrap ${
+                category === item
+                  ? "bg-black text-white"
+                  : "bg-white text-gray-700 border border-gray-200"
+              }`}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <div className="columns-2 gap-4 md:columns-3 lg:columns-4">
+          {filteredImages.map((item) => (
+            <PinCard
+              key={item.id}
+              item={item}
+              saved={saved.includes(item.id)}
+              toggleSave={toggleSave}
+            />
+          ))}
+        </div>
+
+        {filteredImages.length === 0 && (
+          <p className="py-10 text-center text-gray-500">
+            No images found.
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default App;
