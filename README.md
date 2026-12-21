@@ -1,16 +1,41 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Pinterest Inspired Dashboard
 
-Currently, two official plugins are available:
+A simple Pinterest-inspired image discovery dashboard built using React and Tailwind CSS. Users can explore images, search ideas, filter by categories, and save their favourite images.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Pinterest-style masonry layout
+- Search images by title
+- Filter images by category
+- Save and unsave images
+- Responsive design
+- Reusable React components
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React.js
+- Tailwind CSS
+- JavaScript
+- Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Installation
+
+```bash
+git clone YOUR_REPOSITORY_LINK
+cd pinterest-dashboard
+npm install
+npm run dev
+```
+
+## Concepts Used
+
+- React useState Hook
+- Props and Components
+- Array map() and filter()
+- Conditional Rendering
+- Event Handling
+
+## Author
+
+Developed as a React practice project.
