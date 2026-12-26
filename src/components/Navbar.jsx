@@ -11,7 +11,7 @@ function Navbar({ search, setSearch }) {
       />
 
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-100 font-bold text-red-600">
-        U
+        K
       </div>
     </div>
   );
