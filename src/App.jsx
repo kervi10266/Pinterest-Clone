@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
 import PinCard from "./components/PinCard";
@@ -13,12 +13,29 @@ const images = [
   { id: 6, title: "Coffee Corner", category: "Interior", image: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600" },
   { id: 7, title: "Creative Design", category: "Design", image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=600" },
   { id: 8, title: "Travel Mood", category: "Travel", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" },
+  { id: 9, title: "Mountain Escape", category: "Travel", image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600" },
+  { id: 10, title: "Cozy Reading Nook", category: "Interior", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" },
+  { id: 11, title: "Forest Path", category: "Nature", image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600" },
+  { id: 12, title: "Colorful Studio", category: "Design", image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600" },
+  { id: 13, title: "Ocean View", category: "Travel", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600" },
+  { id: 14, title: "Greenhouse Plants", category: "Nature", image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600" },
+  { id: 15, title: "Bright Living Room", category: "Interior", image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600" },
+  { id: 16, title: "Modern Building", category: "Design", image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600" },
 ];
 
 function App() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [saved, setSaved] = useState([]);
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
   const filteredImages = images.filter((item) => {
     return (
@@ -40,7 +57,12 @@ function App() {
       <Sidebar />
 
       <div className="flex-1 p-5 md:p-8">
-        <Navbar search={search} setSearch={setSearch} />
+        <Navbar
+          search={search}
+          setSearch={setSearch}
+          theme={theme}
+          toggleTheme={() => setTheme(theme === "light" ? "dark" : "light")}
+        />
 
         <div className="mt-8">
           <h1 className="text-3xl font-bold text-gray-900">
@@ -58,7 +80,7 @@ function App() {
               onClick={() => setCategory(item)}
               className={`rounded-full px-5 py-2 text-sm font-medium whitespace-nowrap ${
                 category === item
-                  ? "bg-black text-white"
+                  ? "category-active bg-black text-white"
                   : "bg-white text-gray-700 border border-gray-200"
               }`}
             >
